@@ -1,6 +1,6 @@
 const db = require("../db/database");
 
-function crearSolicitud(dni, nombre) {
+function crearSolicitud(dni, nombre, imagenDniHijo) {
 
     return new Promise((resolve, reject) => {
 
@@ -9,14 +9,15 @@ function crearSolicitud(dni, nombre) {
             (
                 dni_padre,
                 nombre_padre,
+                imagen_dni_hijo,
                 estado
             )
-            VALUES (?, ?, ?)
+            VALUES (?, ?, ?, ?)
         `;
 
         db.run(
             sql,
-            [dni, nombre, "PENDIENTE"],
+            [dni, nombre, imagenDniHijo, "PENDIENTE"],
             function (err) {
 
                 if (err) {

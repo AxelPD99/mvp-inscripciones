@@ -9,7 +9,11 @@ const {
 
 async function crearInscripcion(req, res) {
 
-    const { dni, nombre } = req.body;
+    const {
+        dni,
+        nombre,
+        imagenDniHijo
+    } = req.body;
 
     const solicitudExistente =
         await obtenerSolicitudPorDni(dni);
@@ -48,7 +52,8 @@ async function crearInscripcion(req, res) {
 
     const solicitudId = await crearSolicitud(
         dni,
-        nombre
+        nombre,
+        imagenDniHijo
     );
 
     return res.status(201).json({

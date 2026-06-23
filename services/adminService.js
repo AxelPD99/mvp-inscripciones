@@ -56,6 +56,7 @@ function obtenerPendientes() {
                 id,
                 dni_padre,
                 nombre_padre,
+                imagen_dni_hijo,
                 estado,
                 fecha_creacion
             FROM solicitudes

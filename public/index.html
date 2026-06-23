@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción Día del Padre</title>
+</head>
+
+<body>
+
+    <h1>Inscripción Día del Padre</h1>
+
+    <form id="formInscripcion">
+
+        <div>
+            <label>DNI:</label>
+            <input type="text" id="dni" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Nombre:</label>
+            <input type="text" id="nombre" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Imagen DNI Hijo:</label>
+            <input type="file" id="imagenDni" accept="image/*" required>
+        </div>
+        
+        <br>
+
+        <button type="submit">
+            Registrar
+        </button>
+
+    </form>
+
+    <br>
+
+    <div id="resultado"></div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

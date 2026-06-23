@@ -33,5 +33,12 @@
         "habilitado": true,
         "es_administrativo": false,
         "consejo_departamental": "Lima"
+    },
+    {
+    "dni": "55667788",
+    "nombre": "Luis Torres",
+    "habilitado": true,
+    "es_administrativo": false,
+    "consejo_departamental": "Lima"
     }
 ]
