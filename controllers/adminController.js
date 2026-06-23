@@ -2,8 +2,11 @@ const {
     obtenerMetricas,
     obtenerPendientes,
     aprobarSolicitud,
-    rechazarSolicitud
+    rechazarSolicitud,
+    contarAprobados
 } = require("../services/adminService");
+
+const AFORO_MAXIMO = 100;
 
 async function listarMetricas(req, res) {
 
@@ -22,6 +25,14 @@ async function listarPendientes(req, res) {
 async function aprobar(req, res) {
 
     const { id } = req.params;
+
+    const aprobados = await contarAprobados();
+
+    if (aprobados >= AFORO_MAXIMO) {
+        return res.status(409).json({
+            mensaje: "Aforo completo"
+        });
+    }
 
     const filasActualizadas =
         await aprobarSolicitud(id);

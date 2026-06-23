@@ -25,6 +25,28 @@ function obtenerMetricas() {
     });
 }
 
+function contarAprobados() {
+
+    return new Promise((resolve, reject) => {
+
+        const sql = `
+            SELECT COUNT(*) as total
+            FROM solicitudes
+            WHERE estado = 'APROBADO'
+        `;
+
+        db.get(sql, [], (err, row) => {
+
+            if (err) {
+                reject(err);
+                return;
+            }
+
+            resolve(row.total);
+        });
+    });
+}
+
 function obtenerPendientes() {
 
     return new Promise((resolve, reject) => {
@@ -114,5 +136,6 @@ module.exports = {
     obtenerMetricas,
     obtenerPendientes,
     aprobarSolicitud,
-    rechazarSolicitud
+    rechazarSolicitud,
+    contarAprobados
 };
