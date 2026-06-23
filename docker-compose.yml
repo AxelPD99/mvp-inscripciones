@@ -1,0 +1,21 @@
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mvp-app
+    ports:
+      - "3000:3000"
+    environment:
+      - COLEGIADOS_API_URL=http://mock-api:3001
+    depends_on:
+      - mock-api
+
+  mock-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock
+    container_name: mvp-mock-api
+    ports:
+      - "3001:3001"

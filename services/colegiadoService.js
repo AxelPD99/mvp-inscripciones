@@ -1,13 +1,21 @@
 const axios = require("axios");
 
+const API_URL =
+    process.env.COLEGIADOS_API_URL ||
+    "http://localhost:3001";
+
 async function obtenerColegiadoPorDni(dni) {
+
     try {
+
         const response = await axios.get(
-            `http://localhost:3001/colegiados/${dni}`
+            `${API_URL}/colegiados/${dni}`
         );
 
         return response.data;
+
     } catch (error) {
+
         return null;
     }
 }
