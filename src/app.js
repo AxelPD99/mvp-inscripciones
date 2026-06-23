@@ -1,6 +1,7 @@
 const express = require("express");
 const db = require("../db/database");
 const inscripcionRoutes = require("../routes/inscripcionRoutes");
+const adminRoutes = require("../routes/adminRoutes");
 
 const app = express();
 
@@ -9,6 +10,7 @@ const PORT = 3000;
 app.use(express.json());
 
 app.use("/inscripciones", inscripcionRoutes);
+app.use("/admin", adminRoutes);
 
 app.get("/", (req, res) => {
     res.send("MVP Inscripciones funcionando");
