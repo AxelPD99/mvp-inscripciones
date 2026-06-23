@@ -81,8 +81,38 @@ function aprobarSolicitud(id) {
     });
 }
 
+function rechazarSolicitud(id, observacion) {
+
+    return new Promise((resolve, reject) => {
+
+        const sql = `
+            UPDATE solicitudes
+            SET
+                estado = 'RECHAZADO',
+                observacion = ?,
+                fecha_revision = CURRENT_TIMESTAMP
+            WHERE id = ?
+        `;
+
+        db.run(
+            sql,
+            [observacion, id],
+            function (err) {
+
+                if (err) {
+                    reject(err);
+                    return;
+                }
+
+                resolve(this.changes);
+            }
+        );
+    });
+}
+
 module.exports = {
     obtenerMetricas,
     obtenerPendientes,
-    aprobarSolicitud
+    aprobarSolicitud,
+    rechazarSolicitud
 };
